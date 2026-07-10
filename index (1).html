@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE STACK — my fitness gear, apps &amp; supplements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --iron:        #14120F;
+    --concrete:    #201C17;
+    --concrete-hi: #2A251F;
+    --chalk:       #EDE8DE;
+    --steel:       #8B8478;
+    --rust:        #B8391F;
+    --rust-hi:     #D64A2A;
+    --tape:        #D4A017;
+    --hairline:    #38332B;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(184,57,31,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 20%, rgba(212,160,23,0.05), transparent 55%),
+      var(--iron);
+    color:var(--chalk);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:100px 24px 70px;
+    text-align:left;
+    border-bottom:1px solid var(--hairline);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-120px; right:-120px;
+    width:340px; height:340px;
+    border-radius:50%;
+    border:26px solid var(--hairline);
+    opacity:0.5;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    top:-120px; right:-120px;
+    width:340px; height:340px;
+    border-radius:50%;
+    border:2px solid var(--rust);
+    opacity:0.35;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--tape);
+    margin-bottom:18px;
+    display:inline-block;
+  }
+  .hero h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:clamp(48px, 9vw, 92px);
+    line-height:0.92;
+    letter-spacing:0.01em;
+    max-width:680px;
+  }
+  .hero h1 span{color:var(--rust-hi);}
+  .hero p{
+    margin-top:24px;
+    max-width:520px;
+    font-size:17px;
+    line-height:1.6;
+    color:var(--steel);
+  }
+  .hero p strong{color:var(--chalk); font-weight:600;}
+
+  .hero-nav{
+    margin-top:40px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .hero-nav a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--chalk);
+    border:1px solid var(--hairline);
+    padding:9px 16px;
+    border-radius:2px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .hero-nav a:hover{border-color:var(--rust); color:var(--rust-hi);}
+
+  /* ---------- CATEGORY SECTIONS ---------- */
+  .category{
+    padding:64px 24px;
+    border-bottom:1px solid var(--hairline);
+  }
+  .category:last-of-type{border-bottom:none;}
+
+  .cat-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:36px;
+  }
+  .cat-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    background:var(--rust);
+    color:var(--iron);
+    padding:4px 10px;
+    border-radius:2px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .cat-head h2{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    font-weight:600;
+    font-size:clamp(24px, 4vw, 32px);
+    letter-spacing:0.03em;
+    color:var(--chalk);
+  }
+  .cat-sub{
+    color:var(--steel);
+    font-size:14px;
+    margin-bottom:32px;
+    margin-top:-20px;
+    max-width:460px;
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:16px;
+  }
+
+  .card{
+    background:var(--concrete);
+    border:1px solid var(--hairline);
+    border-radius:4px;
+    padding:22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    transition:transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:var(--rust);
+    background:var(--concrete-hi);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .card-name{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:19px;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+
+  /* plate rating — signature element */
+  .plates{
+    display:flex;
+    gap:4px;
+    flex-shrink:0;
+    padding-top:3px;
+  }
+  .plate{
+    width:12px; height:12px;
+    border-radius:50%;
+    border:2px solid var(--hairline);
+  }
+  .plate.filled{
+    border-color:var(--tape);
+    background:var(--tape);
+  }
+
+  .card-note{
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--steel);
+    flex-grow:1;
+  }
+
+  .card-link{
+    margin-top:4px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--rust-hi);
+    font-weight:600;
+    width:fit-content;
+  }
+  .card-link::after{
+    content:"→";
+    transition:transform 0.18s ease;
+  }
+  .card-link:hover::after{transform:translateX(3px);}
+
+  /* ---------- FOOTER ---------- */
+  /* ---------- AFFILIATE SECTION ---------- */
+  .affiliate-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:16px;
+  }
+  .aff-card{
+    background:var(--concrete);
+    border:1px solid var(--hairline);
+    border-radius:4px;
+    padding:26px 22px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    justify-content:space-between;
+    transition:transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .aff-card:hover{
+    transform:translateY(-3px);
+    border-color:var(--tape);
+    background:var(--concrete-hi);
+  }
+  .aff-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--tape);
+  }
+  .aff-name{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:22px;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  .aff-note{
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--steel);
+  }
+  .aff-link{
+    margin-top:4px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--tape);
+    font-weight:600;
+    width:fit-content;
+  }
+  .aff-link::after{
+    content:"→";
+    transition:transform 0.18s ease;
+  }
+  .aff-link:hover::after{transform:translateX(3px);}
+
+  .aff-card.soon{
+    border-style:dashed;
+    align-items:center;
+    text-align:center;
+    justify-content:center;
+    min-height:150px;
+  }
+  .aff-card.soon:hover{
+    transform:none;
+    border-color:var(--hairline);
+    background:var(--concrete);
+  }
+  .aff-card.soon .aff-name{
+    color:var(--steel);
+    font-size:18px;
+  }
+
+  footer{
+    padding:48px 24px 60px;
+    text-align:center;
+  }
+  footer p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--steel);
+    text-transform:uppercase;
+  }
+  .socials{
+    margin-top:16px;
+    display:flex;
+    gap:18px;
+    justify-content:center;
+  }
+  .socials a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-decoration:none;
+    color:var(--chalk);
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:2px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .socials a:hover{color:var(--rust-hi); border-color:var(--rust-hi);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  a:focus-visible, .card-link:focus-visible{
+    outline:2px solid var(--rust-hi);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap" style="padding:0;">
+    <span class="eyebrow">The equipment log</span>
+    <h1>What I actually<br>use to train<span>.</span></h1>
+    <p>No sponsorships, no affiliate junk drawer — just the <strong>apps, gear, and supplements</strong> that survived the cut after years of trial and error. Everything below is something I use right now.</p>
+    <nav class="hero-nav">
+      <a href="#apps">Apps</a>
+      <a href="#gear">Gear</a>
+      <a href="#supplements">Supplements</a>
+      <a href="#affiliates">Affiliates</a>
+    </nav>
+  </div>
+</section>
+
+<section class="category reveal" id="apps">
+  <div class="wrap" style="padding:0;">
+    <div class="cat-head">
+      <span class="cat-tag">01 · Apps</span>
+      <h2>On my phone</h2>
+    </div>
+    <p class="cat-sub">The software layer — tracking, programming, recovery.</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Stndrd</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">My favorite all-in-one training app — video-guided lifts, weight tracking, and a built-in log so I'm never guessing what's next. Use my link and get $40 off a year subscription!</p>
+        <a class="card-link" href="https://checkout.stndrd.app/stndrd?mwr=09df071d" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Cronometer</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">This app has saved me the pain of tracking my food and my nutrients. Use my link and get $5 off a year of Gold!</p>
+        <a class="card-link" href="https://ssqt.co/mzUT78t" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Apple Fitness</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">It may not be 100% accurate for tracking, but at least I can keep up with a similar tracking method for all my workouts.</p>
+        <a class="card-link" href="https://www.apple.com/apple-fitness-plus/" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="category reveal" id="gear">
+  <div class="wrap" style="padding:0;">
+    <div class="cat-head">
+      <span class="cat-tag">02 · Gear</span>
+      <h2>What's in the bag</h2>
+    </div>
+    <p class="cat-sub">Physical stuff I've replaced twice and kept buying again.</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Beast Power Gear Belt</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">Locking buckle means no fumbling with prongs between heavy sets. Keeps bracing tight on squats and deadlifts.</p>
+        <a class="card-link" href="https://www.beastpowergear.com/collections/lever-belt" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Knee Wraps</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">Extra support and rebound out of the hole on heavy squat days.</p>
+        <a class="card-link" href="https://www.beastpowergear.com/products/knee-wraps-78-black" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Wrist Straps</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">Grip stops being the bottleneck on heavy pulls, so the target muscle stays the limiting factor instead.</p>
+        <a class="card-link" href="https://www.beastpowergear.com/collections/wrist-wraps-straps" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="category reveal" id="supplements">
+  <div class="wrap" style="padding:0;">
+    <div class="cat-head">
+      <span class="cat-tag">03 · Supplements</span>
+      <h2>What's on the shelf</h2>
+    </div>
+    <p class="cat-sub">Not medical advice — just what's in my rotation and why.</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Raw Nutrition Creatine</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">Plain creatine monohydrate, no fluff needed.</p>
+        <a class="card-link" href="https://getrawnutrition.com/products/raw-nutrition-creatine" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Raw Nutrition Whey Isolate</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">Clean protein for hitting daily targets without the bloat some blends give me.</p>
+        <a class="card-link" href="https://getrawnutrition.com/products/cbum-series-iso-protein" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-name">Thuper Thavage Pre-Workout</span>
+          <div class="plates">
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate filled"></span><span class="plate filled"></span>
+            <span class="plate"></span>
+          </div>
+        </div>
+        <p class="card-note">High-stim, no-nonsense energy for the days I need to show up heavy.</p>
+        <a class="card-link" href="https://getrawnutrition.com/products/thuper-thavage-pre-workout" target="_blank" rel="noopener">Visit</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="category reveal" id="affiliates">
+  <div class="wrap" style="padding:0;">
+    <div class="cat-head">
+      <span class="cat-tag">04 · Partners</span>
+      <h2>Affiliates</h2>
+    </div>
+    <p class="cat-sub">Brands I've partnered with directly. Using my links supports the channel.</p>
+
+    <div class="affiliate-cards">
+
+      <div class="aff-card">
+        <div>
+          <span class="aff-label">Peptides</span>
+          <div class="aff-name">World Wide Peptides</div>
+        </div>
+        <p class="aff-note">The best research products available and straight from Texas. Use code MANNCAVE5 for 5% off your order.</p>
+        <a class="aff-link" href="https://worldwidepeptides.shop" target="_blank" rel="noopener">Shop now</a>
+      </div>
+
+      <div class="aff-card">
+        <div>
+          <span class="aff-label">Apparel</span>
+          <div class="aff-name">Kingdom Athletics</div>
+        </div>
+        <p class="aff-note">Established in 2026, Kingdom Athletics is more than just an apparel brand. We're trying to make Heaven crowded.</p>
+        <a class="aff-link" href="https://kacollective.co" target="_blank" rel="noopener">Shop now</a>
+      </div>
+
+      <div class="aff-card soon">
+        <div class="aff-name">More coming soon</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built one rep at a time</p>
+  <div class="socials">
+    <a href="https://instagram.com/itsmanncave" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/manncavemedia" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://x.com/itsmanncave" target="_blank" rel="noopener">X</a>
+    <a href="https://tiktok.com/t/ZP8GVBfUR" target="_blank" rel="noopener">TikTok</a>
+    <a href="mailto:houston@manncave.fit">Email</a>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('in');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
