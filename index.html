@@ -3,21 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE STACK — my fitness gear, apps &amp; supplements</title>
+<title>THE STACK · my fitness gear, apps &amp; supplements</title>
+<meta name="description" content="THE STACK is the fitness gear, apps and supplements Houston Mannis actually uses. Faith. Freedom. Iron. Building the man before the empire.">
+<meta name="theme-color" content="#0E0F11">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://links.manncave.fit/">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MannCave">
+<meta property="og:title" content="THE STACK · my fitness gear, apps &amp; supplements">
+<meta property="og:description" content="The fitness gear, apps and supplements Houston Mannis actually uses. Faith. Freedom. Iron. Building the man before the empire.">
+<meta property="og:url" content="https://links.manncave.fit/">
+<meta property="og:image" content="https://links.manncave.fit/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="THE STACK · my fitness gear, apps &amp; supplements">
+<meta name="twitter:description" content="The fitness gear, apps and supplements Houston Mannis actually uses. Faith. Freedom. Iron. Building the man before the empire.">
+<meta name="twitter:image" content="https://links.manncave.fit/assets/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --iron:        #14120F;
-    --concrete:    #201C17;
-    --concrete-hi: #2A251F;
-    --chalk:       #EDE8DE;
-    --steel:       #8B8478;
-    --rust:        #B8391F;
-    --rust-hi:     #D64A2A;
-    --tape:        #D4A017;
-    --hairline:    #38332B;
+    --iron: #0E0F11;
+    --charcoal: #1B1D21;
+    --charcoal-hi: #24262B;
+    --gunmetal: #4A4E55;
+    --gold: #C9A050;
+    --gold-dim: rgba(201,160,80,0.38);
+    --bone: #EEE9E0;
+    --muted: rgba(238,233,224,0.64);
   }
 
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -29,350 +47,492 @@
   html{scroll-behavior:smooth;}
 
   body{
-    background:
-      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(184,57,31,0.10), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 100% 20%, rgba(212,160,23,0.05), transparent 55%),
-      var(--iron);
-    color:var(--chalk);
-    font-family:'IBM Plex Sans', sans-serif;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
+    background: var(--iron);
+    color: var(--bone);
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    position: relative;
   }
 
-  a{color:inherit;}
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background: url("assets/bg-iron-texture.webp") center / cover no-repeat;
+    opacity: 0.11;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body > *{position: relative; z-index: 1;}
+
+  a{color: inherit;}
 
   .wrap{
-    max-width:920px;
-    margin:0 auto;
-    padding:0 24px;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 20px;
   }
 
   /* ---------- HERO ---------- */
   .hero{
-    padding:100px 24px 70px;
-    text-align:left;
-    border-bottom:1px solid var(--hairline);
-    position:relative;
-    overflow:hidden;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 56px 0 36px;
+    min-height: 420px;
+    display: flex;
+    align-items: flex-end;
   }
-  .hero::before{
-    content:"";
-    position:absolute;
-    top:-120px; right:-120px;
-    width:340px; height:340px;
-    border-radius:50%;
-    border:26px solid var(--hairline);
-    opacity:0.5;
+
+  .hero-glow{
+    position: absolute;
+    z-index: 0;
+    top: -18%;
+    left: 8%;
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(ellipse at 50% 30%, rgba(201,160,80,0.22), transparent 68%);
+    pointer-events: none;
   }
-  .hero::after{
-    content:"";
-    position:absolute;
-    top:-120px; right:-120px;
-    width:340px; height:340px;
-    border-radius:50%;
-    border:2px solid var(--rust);
-    opacity:0.35;
+
+  .hero-media{
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
   }
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.22em;
-    text-transform:uppercase;
-    color:var(--tape);
-    margin-bottom:18px;
-    display:inline-block;
+
+  .hero-media picture,
+  .hero-media img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
+
+  .hero-media img{
+    object-fit: cover;
+    object-position: right center;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 38%, #000 82%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 38%, #000 82%);
+    opacity: 0.72;
+  }
+
+  .hero-inner{
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .lockup{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .mark{
+    width: 58px;
+    height: auto;
+    flex-shrink: 0;
+    display: block;
+    aspect-ratio: 1845 / 4167;
+  }
+
+  .lockup-text{min-width: 0;}
+
+  .kicker{
+    display: block;
+    font-family: Inter, sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
   .hero h1{
-    font-family:'Oswald', sans-serif;
-    font-weight:700;
-    text-transform:uppercase;
-    font-size:clamp(48px, 9vw, 92px);
-    line-height:0.92;
-    letter-spacing:0.01em;
-    max-width:680px;
+    font-family: Antonio, sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 14vw, 92px);
+    line-height: 0.86;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--bone);
   }
-  .hero h1 span{color:var(--rust-hi);}
-  .hero p{
-    margin-top:24px;
-    max-width:520px;
-    font-size:17px;
-    line-height:1.6;
-    color:var(--steel);
+
+  .host{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
   }
-  .hero p strong{color:var(--chalk); font-weight:600;}
+
+  .host-rule{
+    display: block;
+    width: 36px;
+    height: 3px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .host-name{
+    font-family: Inter, sans-serif;
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .tagline{
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--bone);
+    opacity: 0.88;
+    max-width: 28em;
+  }
+
+  .lede{
+    margin-top: 18px;
+    max-width: 34em;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .lede strong{
+    color: var(--bone);
+    font-weight: 600;
+  }
 
   .hero-nav{
-    margin-top:40px;
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
+    margin-top: 28px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
   }
-  .hero-nav a{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    text-decoration:none;
-    color:var(--chalk);
-    border:1px solid var(--hairline);
-    padding:9px 16px;
-    border-radius:2px;
-    transition:border-color 0.2s ease, color 0.2s ease;
-  }
-  .hero-nav a:hover{border-color:var(--rust); color:var(--rust-hi);}
 
-  /* ---------- CATEGORY SECTIONS ---------- */
-  .category{
-    padding:64px 24px;
-    border-bottom:1px solid var(--hairline);
+  .hero-nav a{
+    font-family: Inter, sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bone);
+    border: 1px solid var(--gold-dim);
+    padding: 12px 16px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
-  .category:last-of-type{border-bottom:none;}
+
+  .hero-nav a:hover,
+  .hero-nav a:focus-visible{
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,160,80,0.06);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .category{
+    padding: 48px 0;
+    border-top: 1px solid rgba(201,160,80,0.16);
+  }
 
   .cat-head{
-    display:flex;
-    align-items:baseline;
-    gap:16px;
-    margin-bottom:36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px 16px;
+    margin-bottom: 10px;
   }
+
   .cat-tag{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    background:var(--rust);
-    color:var(--iron);
-    padding:4px 10px;
-    border-radius:2px;
-    font-weight:600;
-    white-space:nowrap;
+    font-family: Inter, sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
   }
+
   .cat-head h2{
-    font-family:'Oswald', sans-serif;
-    text-transform:uppercase;
-    font-weight:600;
-    font-size:clamp(24px, 4vw, 32px);
-    letter-spacing:0.03em;
-    color:var(--chalk);
+    font-family: Antonio, sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 7vw, 40px);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--bone);
+    line-height: 1;
   }
+
   .cat-sub{
-    color:var(--steel);
-    font-size:14px;
-    margin-bottom:32px;
-    margin-top:-20px;
-    max-width:460px;
+    margin-bottom: 28px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 36em;
   }
 
   .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
-    gap:16px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
-  .card{
-    background:var(--concrete);
-    border:1px solid var(--hairline);
-    border-radius:4px;
-    padding:22px 22px 20px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    transition:transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  .card,
+  .aff-card{
+    background: var(--charcoal);
+    border: 1px solid var(--gold-dim);
+    border-radius: 8px;
+    padding: 22px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
   }
-  .card:hover{
-    transform:translateY(-3px);
-    border-color:var(--rust);
-    background:var(--concrete-hi);
+
+  .card:hover,
+  .card:focus-within,
+  .aff-card:hover,
+  .aff-card:focus-within{
+    border-color: var(--gold);
+    background: var(--charcoal-hi);
+    transform: translateY(-2px);
   }
 
   .card-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:10px;
-  }
-  .card-name{
-    font-family:'Oswald', sans-serif;
-    font-weight:600;
-    font-size:19px;
-    text-transform:uppercase;
-    letter-spacing:0.01em;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
   }
 
-  /* plate rating — signature element */
-  .plates{
-    display:flex;
-    gap:4px;
-    flex-shrink:0;
-    padding-top:3px;
-  }
-  .plate{
-    width:12px; height:12px;
-    border-radius:50%;
-    border:2px solid var(--hairline);
-  }
-  .plate.filled{
-    border-color:var(--tape);
-    background:var(--tape);
-  }
-
-  .card-note{
-    font-size:14.5px;
-    line-height:1.55;
-    color:var(--steel);
-    flex-grow:1;
-  }
-
-  .card-link{
-    margin-top:4px;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    text-decoration:none;
-    color:var(--rust-hi);
-    font-weight:600;
-    width:fit-content;
-  }
-  .card-link::after{
-    content:"→";
-    transition:transform 0.18s ease;
-  }
-  .card-link:hover::after{transform:translateX(3px);}
-
-  /* ---------- FOOTER ---------- */
-  /* ---------- AFFILIATE SECTION ---------- */
-  .affiliate-cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
-    gap:16px;
-  }
-  .aff-card{
-    background:var(--concrete);
-    border:1px solid var(--hairline);
-    border-radius:4px;
-    padding:26px 22px;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    justify-content:space-between;
-    transition:transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-  }
-  .aff-card:hover{
-    transform:translateY(-3px);
-    border-color:var(--tape);
-    background:var(--concrete-hi);
-  }
-  .aff-label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--tape);
-  }
+  .card-name,
   .aff-name{
-    font-family:'Oswald', sans-serif;
-    font-weight:600;
-    font-size:22px;
-    text-transform:uppercase;
-    letter-spacing:0.01em;
+    font-family: Antonio, sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--bone);
+    line-height: 1.1;
   }
+
+  .plates{
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    padding-top: 6px;
+  }
+
+  .plate{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--gunmetal);
+    background: transparent;
+  }
+
+  .plate.filled{
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .card-note,
   .aff-note{
-    font-size:14.5px;
-    line-height:1.55;
-    color:var(--steel);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 18px;
   }
+
+  .card-link,
   .aff-link{
-    margin-top:4px;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    text-decoration:none;
-    color:var(--tape);
-    font-weight:600;
-    width:fit-content;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid rgba(201,160,80,0.6);
+    border-radius: 8px;
+    color: var(--gold);
+    text-decoration: none;
+    font-family: Inter, sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
-  .aff-link::after{
-    content:"→";
-    transition:transform 0.18s ease;
+
+  .card-link:hover,
+  .aff-link:hover,
+  .card-link:focus-visible,
+  .aff-link:focus-visible{
+    background: var(--gold);
+    color: var(--iron);
+    border-color: var(--gold);
   }
-  .aff-link:hover::after{transform:translateX(3px);}
+
+  .affiliate-cards{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .aff-label{
+    display: block;
+    font-family: Inter, sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
 
   .aff-card.soon{
-    border-style:dashed;
-    align-items:center;
-    text-align:center;
-    justify-content:center;
-    min-height:150px;
+    border-style: dashed;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    min-height: 150px;
   }
-  .aff-card.soon:hover{
-    transform:none;
-    border-color:var(--hairline);
-    background:var(--concrete);
+
+  .aff-card.soon:hover,
+  .aff-card.soon:focus-within{
+    transform: none;
+    border-color: var(--gold-dim);
+    background: var(--charcoal);
   }
+
   .aff-card.soon .aff-name{
-    color:var(--steel);
-    font-size:18px;
+    color: var(--muted);
+    font-size: 18px;
   }
 
   footer{
-    padding:48px 24px 60px;
-    text-align:center;
+    padding: 40px 20px 56px;
+    text-align: center;
+    border-top: 1px solid rgba(201,160,80,0.16);
   }
+
   footer p{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.08em;
-    color:var(--steel);
-    text-transform:uppercase;
+    font-family: Inter, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    text-transform: uppercase;
   }
+
   .socials{
-    margin-top:16px;
-    display:flex;
-    gap:18px;
-    justify-content:center;
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: center;
   }
+
   .socials a{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    text-decoration:none;
-    color:var(--chalk);
-    border-bottom:1px solid var(--hairline);
-    padding-bottom:2px;
-    transition:color 0.2s ease, border-color 0.2s ease;
-  }
-  .socials a:hover{color:var(--rust-hi); border-color:var(--rust-hi);}
-
-  /* ---------- REVEAL ---------- */
-  .reveal{
-    opacity:0;
-    transform:translateY(14px);
-    transition:opacity 0.6s ease, transform 0.6s ease;
-  }
-  .reveal.in{
-    opacity:1;
-    transform:translateY(0);
+    font-family: Inter, sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--bone);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 8px 0 4px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
 
-  a:focus-visible, .card-link:focus-visible{
-    outline:2px solid var(--rust-hi);
-    outline-offset:3px;
+  .socials a:hover,
+  .socials a:focus-visible{
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  a:focus-visible,
+  .card-link:focus-visible,
+  .aff-link:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 640px){
+    .hero{
+      padding: 72px 0 56px;
+      min-height: 520px;
+      align-items: center;
+    }
+    .hero-media img{
+      opacity: 0.9;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.12) 42%, #000 78%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.12) 42%, #000 78%);
+    }
+    .mark{width: 80px;}
+    .lockup{gap: 24px;}
+    .kicker{font-size: 12px;}
+    .host-name{font-size: 11px;}
+    .tagline{font-size: 16px;}
+    .cards{
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .affiliate-cards{
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .category{padding: 64px 0;}
+  }
+
+  @media (min-width: 900px){
+    .cards{
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .hero-inner, .wrap{padding: 0 24px;}
   }
 </style>
 </head>
 <body>
 
 <section class="hero">
-  <div class="wrap" style="padding:0;">
-    <span class="eyebrow">The equipment log</span>
-    <h1>What I actually<br>use to train<span>.</span></h1>
-    <p>No paid sponsorships here — just the <strong>apps, gear, and supplements</strong> that survived the cut after years of trial and error. Everything below is something I use right now.</p>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-media" aria-hidden="true">
+    <picture>
+      <source media="(min-width: 640px)" srcset="assets/bg-gym-wide.webp" type="image/webp">
+      <img src="assets/bg-gym-tall.webp" alt="" width="720" height="1280">
+    </picture>
+  </div>
+  <div class="hero-inner">
+    <div class="lockup">
+      <img class="mark" src="assets/logo-gold.webp" width="461" height="1042" alt="MannCave">
+      <div class="lockup-text">
+        <span class="kicker">MannCave</span>
+        <h1>The Stack</h1>
+        <div class="host">
+          <span class="host-rule" aria-hidden="true"></span>
+          <span class="host-name">With Houston Mannis</span>
+        </div>
+        <p class="tagline">Faith. Freedom. Iron. Building the man before the empire.</p>
+      </div>
+    </div>
+    <p class="lede">No paid sponsorships here. Just the <strong>apps, gear, and supplements</strong> that survived the cut after years of trial and error. Everything below is something I use right now.</p>
     <nav class="hero-nav">
       <a href="#apps">Apps</a>
       <a href="#gear">Gear</a>
@@ -382,13 +542,13 @@
   </div>
 </section>
 
-<section class="category reveal" id="apps">
-  <div class="wrap" style="padding:0;">
+<section class="category" id="apps">
+  <div class="wrap">
     <div class="cat-head">
       <span class="cat-tag">01 · Apps</span>
       <h2>On my phone</h2>
     </div>
-    <p class="cat-sub">The software layer — tracking, programming, recovery.</p>
+    <p class="cat-sub">The software layer. Tracking, programming, recovery.</p>
 
     <div class="cards">
 
@@ -401,7 +561,7 @@
             <span class="plate"></span>
           </div>
         </div>
-        <p class="card-note">My favorite all-in-one training app — video-guided lifts, weight tracking, and a built-in log so I'm never guessing what's next. Use my link and get $40 off a year subscription!</p>
+        <p class="card-note">My favorite all-in-one training app. Video-guided lifts, weight tracking, and a built-in log so I'm never guessing what's next. Use my link and get $40 off a year subscription!</p>
         <a class="card-link" href="https://checkout.stndrd.app/stndrd?mwr=09df071d" target="_blank" rel="noopener">Visit</a>
       </div>
 
@@ -435,8 +595,8 @@
   </div>
 </section>
 
-<section class="category reveal" id="gear">
-  <div class="wrap" style="padding:0;">
+<section class="category" id="gear">
+  <div class="wrap">
     <div class="cat-head">
       <span class="cat-tag">02 · Gear</span>
       <h2>What's in the bag</h2>
@@ -488,13 +648,13 @@
   </div>
 </section>
 
-<section class="category reveal" id="supplements">
-  <div class="wrap" style="padding:0;">
+<section class="category" id="supplements">
+  <div class="wrap">
     <div class="cat-head">
       <span class="cat-tag">03 · Supplements</span>
       <h2>What's on the shelf</h2>
     </div>
-    <p class="cat-sub">Not medical advice — just what's in my rotation and why.</p>
+    <p class="cat-sub">Not medical advice. Just what's in my rotation and why.</p>
 
     <div class="cards">
 
@@ -541,8 +701,8 @@
   </div>
 </section>
 
-<section class="category reveal" id="affiliates">
-  <div class="wrap" style="padding:0;">
+<section class="category" id="affiliates">
+  <div class="wrap">
     <div class="cat-head">
       <span class="cat-tag">04 · Partners</span>
       <h2>Affiliates</h2>
@@ -596,15 +756,6 @@
     <a href="mailto:houston@manncave.fit">Email</a>
   </div>
 </footer>
-
-<script>
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('in');
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
 
 </body>
 </html>
